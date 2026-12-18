@@ -1,0 +1,21 @@
+name: Pedido de jogo / valor
+description: Peça um jogo novo na lista ou corrija o valor de um jogo existente.
+labels: [jogo]
+body:
+  - type: input
+    id: jogo
+    attributes:
+      label: Jogo
+      placeholder: "Ex.: The Finals"
+    validations:
+      required: true
+  - type: input
+    id: valor
+    attributes:
+      label: Valor medido (yaw em graus por contagem), se souber
+      placeholder: "Ex.: 0.0066"
+  - type: textarea
+    id: como
+    attributes:
+      label: Como você mediu?
+      description: Sens usada no jogo, CPI, método (régua, gravação, ajuste fino) e quantas tentativas.

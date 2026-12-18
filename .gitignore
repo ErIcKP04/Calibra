@@ -1,0 +1,12 @@
+# dependências e builds
+node_modules/
+dist/
+release/
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

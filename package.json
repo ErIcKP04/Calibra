@@ -1,0 +1,82 @@
+{
+  "name": "calibra",
+  "productName": "Calibra",
+  "version": "1.0.0",
+  "description": "Calibra: converta e combine a sensibilidade do mouse entre jogos de tiro, com medição manual segura do cm/360°. Inspirado no Sensitivity Matcher (GPL-3.0).",
+  "author": "Erick Padua",
+  "homepage": "https://github.com/ErIcKP04/Calibra#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ErIcKP04/Calibra.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ErIcKP04/Calibra/issues"
+  },
+  "keywords": [
+    "sensibilidade",
+    "sensitivity",
+    "mouse",
+    "fps",
+    "cm/360",
+    "sensitivity-matcher",
+    "converter",
+    "electron",
+    "windows"
+  ],
+  "license": "GPL-3.0-or-later",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "dist": "node scripts/clean-release.cjs --all && vite build && electron-builder --win portable nsis --publish never && node scripts/clean-release.cjs"
+  },
+  "build": {
+    "appId": "io.github.erickp04.calibra",
+    "productName": "Calibra",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "assets/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "shortcutName": "Calibra",
+      "artifactName": "Calibra-${version}-instalador.exe"
+    },
+    "portable": {
+      "artifactName": "Calibra-${version}-portatil.exe"
+    },
+    "copyright": "Copyright © 2026 Erick Padua. Licença GPL-3.0."
+  },
+  "dependencies": {
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.2"
+  }
+}

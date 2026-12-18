@@ -1,0 +1,23 @@
+name: Relatar problema
+description: Algo não funcionou como esperado.
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse?
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: "1. Abri a tela Medir\n2. ..."
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app (Ajustes → Sobre) e do Windows
